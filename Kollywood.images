@@ -1,0 +1,116 @@
+tamil-actors-gallery/
+│
+├── index.html
+├── style.css
+├── script.js
+├── images/
+│   ├── vijay.jpg
+│   ├── ajith.jpg
+│   └── rajini.jpg
+└── images.json
+[
+  {
+    "src": "images/vijay.jpg",
+    "alt": "Vijay"
+  },
+  {
+    "src": "images/ajith.jpg",
+    "alt": "Ajith"
+  },
+  {
+    "src": "images/rajini.jpg",
+    "alt": "Rajinikanth"
+  }
+]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tamil Actors Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Tamil Actors Gallery</h1>
+  <div class="gallery" id="gallery"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  margin: 20px 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #444;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  margin: 20px 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #444;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+// Load images from images.json and display them
+fetch('images.json')
+  .then(response => response.json())
+  .then(data => {
+    const gallery = document.getElementById('gallery');
+    data.forEach(img => {
+      const imageElement = document.createElement('img');
+      imageElement.src = img.src;
+      imageElement.alt = img.alt;
+      gallery.appendChild(imageElement);
+    });
+  })
+  .catch(error => console.error('Error loading images:', error));
+
